@@ -1,0 +1,52 @@
+name: Build roBrowser and publish Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch upstream real Ragnarok browser client
+        run: git clone --depth 1 https://github.com/MrAntares/roBrowserLegacy.git /tmp/robrowser
+      - name: Build upstream browser client
+        working-directory: /tmp/robrowser
+        run: |
+          npm ci || npm install
+          npm run build:all
+      - name: Assemble site
+        run: |
+          mkdir -p _site/client
+          cp index.html _site/
+          cp -R assets docs _site/
+          cp -R /tmp/robrowser/dist/Web/. _site/client/
+          touch _site/.nojekyll
+          if [ -f server-config/Config.local.js ]; then
+            cp server-config/Config.local.js _site/client/Config.local.js
+          fi
+          echo 'Inspect the upstream dist/Web output for the correct application entrypoint.'
+          find _site/client -maxdepth 3 -iname '*html' | head -30
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
