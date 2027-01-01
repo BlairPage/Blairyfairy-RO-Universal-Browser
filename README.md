@@ -1,6 +1,6 @@
-# Blairyfairy Ragnarok Online Universal Browser Gateway
+# BlairPage Ragnarok Online Universal Browser Gateway
 
-**By Blair Page (Blairyfairy)** · https://blairyfairy.github.io/BlairPage/
+**By Blair Page (BlairPage)** · https://blairpage.github.io/BlairPage/
 
 ## What this is
 
@@ -16,7 +16,7 @@ This is **not** a universal one-click client for arbitrary private servers. An R
 2. Upload this package's contents to the root of `main`.
 3. Under **Settings → Pages**, choose **GitHub Actions**.
 4. Run the `Build roBrowser and publish Pages` workflow and inspect its logs.
-5. Open `https://blairyfairy.github.io/Blairyfairy-RO-Universal-Browser/` after deployment.
+5. Open `https://blairpage.github.io/Blairyfairy-RO-Universal-Browser/` after deployment.
 6. Enter the server operator's approved host, port, packet version, WSS proxy and HTTPS asset service in the form.
 7. Download `Config.local.js`; review and adapt it to the upstream `Config.local.js.example`, then put it in `server-config/Config.local.js` and redeploy.
 8. Use the published client entrypoint. If upstream's `dist/Web/` does not place a root `index.html`, adjust the launcher path to the built demo/app entrypoint shown in the workflow logs.
@@ -37,4 +37,4 @@ Never collect player passwords on the portal or store them in GitHub. Restrict b
 
 ## Credits and rights
 
-Portal design, integration workflow, and documentation: **Blair Page / Blairyfairy**. roBrowserLegacy, rAthena and proxy implementations are separate upstream projects with their own licenses and authors. Ragnarok Online trademarks and original game assets belong to their respective rights holders. This project is unaffiliated with Gravity.
+Portal design, integration workflow, and documentation: **Blair Page / BlairPage**. roBrowserLegacy, rAthena and proxy implementations are separate upstream projects with their own licenses and authors. Ragnarok Online trademarks and original game assets belong to their respective rights holders. This project is unaffiliated with Gravity.
